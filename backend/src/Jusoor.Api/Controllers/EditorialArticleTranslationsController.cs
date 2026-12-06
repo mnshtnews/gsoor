@@ -44,7 +44,7 @@ public sealed class EditorialArticleTranslationsController(
         var article = await db.EditorialArticles.FirstOrDefaultAsync(a => a.Id == id, ct);
         if (article is null) return NotFound();
         if (!EditorialArticleAccess.CanEdit(currentUser.Roles, userId, article)) return Forbid();
-        if (!await generator.GenerateAsync(id, ct, forceMachineDraftRefresh: false)) return StatusCode(503, new { message = "Translation is unavailable or not configured on the server." });
+        if (!await generator.GenerateAsync(id, ct, forceMachineDraftRefresh: true)) return StatusCode(503, new { message = "Translation is unavailable or not configured on the server, or both language drafts failed." });
         return await Get(id, ct);
     }
 

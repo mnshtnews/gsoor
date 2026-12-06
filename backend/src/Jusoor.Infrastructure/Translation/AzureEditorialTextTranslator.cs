@@ -18,6 +18,7 @@ public sealed class AzureEditorialTextTranslator(HttpClient httpClient, IConfigu
     private string? Key => configuration["AzureTranslator:Key"] ?? configuration["AZURE_TRANSLATOR_KEY"];
     private string? Region => configuration["AzureTranslator:Region"] ?? configuration["AZURE_TRANSLATOR_REGION"];
     public bool IsConfigured => !string.IsNullOrWhiteSpace(Key);
+    public string ProviderName => "azure-translator";
 
     public async Task<string> TranslateAsync(string text, string targetLocale, CancellationToken cancellationToken)
     {

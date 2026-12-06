@@ -63,7 +63,6 @@ const UI_EXTRA: Record<string, Partial<Record<SiteLocale, string>>> = {
   "إعلان أفقي أسفل قصص النجاح": { en: "Wide ad below success stories", fr: "Bandeau sous les récits de réussite" },
   "إعلان مربع أسفل أحدث الأخبار": { en: "Square ad below latest news", fr: "Annonce carrée sous les dernières actualités" },
   "مساحة عرضية جديدة — الويب فقط": { en: "New wide placement — web only", fr: "Nouvel emplacement horizontal — ordinateur uniquement" },
-  "بث تجريبي": { en: "Live test", fr: "Test en direct" },
   "صوت المصريين في الخارج": { en: "The voice of Egyptians abroad", fr: "La voix des Égyptiens à l’étranger" },
   "صوتك يهمنا": { en: "Your voice matters", fr: "Votre avis compte" },
   "استبيان جسور": { en: "Jusoor poll", fr: "Sondage Jusoor" },

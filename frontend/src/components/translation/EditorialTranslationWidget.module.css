@@ -1,0 +1,13 @@
+.widget { display: grid; gap: 1rem; width: 100%; color: #1b2638; font: inherit; }
+.source { display: grid; gap: .45rem; font-weight: 700; }
+.source textarea { min-height: 9rem; width: 100%; box-sizing: border-box; resize: vertical; padding: .8rem; border: 1px solid #c7d1df; border-radius: .6rem; font: inherit; line-height: 1.7; }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.result { min-width: 0; padding: .85rem; border: 1px solid #dce3ed; border-radius: .6rem; background: #fff; }
+.result h3 { margin: 0 0 .5rem; font-size: .95rem; }
+.result p { overflow-wrap: anywhere; line-height: 1.65; }
+.result small { display: block; margin-top: .5rem; color: #627188; }
+.output { white-space: pre-wrap; }
+.error { color: #a32727; }
+.result button { margin-top: .65rem; padding: .5rem .75rem; border: 0; border-radius: .4rem; background: #1555b8; color: #fff; font: inherit; cursor: pointer; }
+.result button:focus-visible, .source textarea:focus-visible { outline: 3px solid #f2a84b; outline-offset: 2px; }
+@media (max-width: 640px) { .results { grid-template-columns: 1fr; } }

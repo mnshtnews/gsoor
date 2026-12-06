@@ -218,14 +218,23 @@ public static class EditorialArticleAccess
                     return TransitionCheck.Forbidden;
                 }
 
-                // SeniorEditor may directly publish their own Draft after the
-                // explicit product decision on 2026-11-03. Other own-item
-                // publish attempts still require the Editor-in-Chief or a
-                // different editor, preserving separation once an item enters review.
-                var seniorEditorPublishingOwnDraft = roles.Contains(NewsroomRole.SeniorEditor)
+                // A managing editor cannot publish a Draft directly. Report the
+                // invalid workflow state before applying the own-article rule.
+                if (status == EditorialArticleStatus.Draft
+                    && !roles.Contains(NewsroomRole.SeniorEditor)
+                    && !roles.Contains(NewsroomRole.EditorInChief)
+                    && !admin)
+                {
+                    return TransitionCheck.InvalidState;
+                }
+
+                // SeniorEditor may directly publish a Draft (including their
+                // own) under the explicit product decision of 2026-11-03. The
+                // four-eyes restriction still applies once a draft is in review.
+                var seniorEditorDirectlyPublishingDraft = roles.Contains(NewsroomRole.SeniorEditor)
                     && status == EditorialArticleStatus.Draft;
                 if (!roles.Contains(NewsroomRole.EditorInChief)
-                    && !seniorEditorPublishingOwnDraft
+                    && !seniorEditorDirectlyPublishingDraft
                     && IsOwner(userId, article))
                 {
                     return TransitionCheck.Forbidden;
@@ -241,7 +250,7 @@ public static class EditorialArticleAccess
                 // (audited break-glass).
                 if (status == EditorialArticleStatus.Draft)
                 {
-                    return roles.Contains(NewsroomRole.SeniorEditor)
+                    return seniorEditorDirectlyPublishingDraft
                            || roles.Contains(NewsroomRole.EditorInChief)
                            || admin
                         ? TransitionCheck.Allowed

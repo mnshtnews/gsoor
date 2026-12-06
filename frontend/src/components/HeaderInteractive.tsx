@@ -242,7 +242,6 @@ export function HeaderInteractive({ tickerHeadlines, navbarAd, navigation, leade
           <div className="header-branding">
             <Link className="logo" href="/">
               <Image className="logo-img" src={logoSrc} alt={locale === "ar" ? "جسور" : "Jusoor"} width={1104} height={974} priority />
-              <span className="header-demo-badge"><i aria-hidden="true" />{translateUi(locale, "بث تجريبي")}</span>
               <span className="logo-slogan">{leadership?.slogan?.trim() ? localizedLeadershipValue(leadership.slogan.trim(), locale) : translateUi(locale, "صوت المصريين في الخارج")}</span>
             </Link>
             <LeadershipCredits leadership={leadership} locale={locale} />

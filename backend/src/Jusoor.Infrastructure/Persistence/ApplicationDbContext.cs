@@ -49,6 +49,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>, IApplica
     public DbSet<AtmaenCommunityReport> AtmaenCommunityReports => Set<AtmaenCommunityReport>();
     public DbSet<EditorialArticle> EditorialArticles => Set<EditorialArticle>();
     public DbSet<EditorialArticleTranslation> EditorialArticleTranslations => Set<EditorialArticleTranslation>();
+    public DbSet<EditorialTranslationGlossaryTerm> EditorialTranslationGlossaryTerms => Set<EditorialTranslationGlossaryTerm>();
     public DbSet<EditorialCategory> EditorialCategories => Set<EditorialCategory>();
     public DbSet<RoleChangeAudit> RoleChangeAudits => Set<RoleChangeAudit>();
     public DbSet<EditorialArticleTransition> EditorialArticleTransitions => Set<EditorialArticleTransition>();

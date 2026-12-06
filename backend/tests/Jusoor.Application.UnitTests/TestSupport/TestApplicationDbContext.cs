@@ -32,6 +32,7 @@ public class TestApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<AtmaenCommunityReport> AtmaenCommunityReports => Set<AtmaenCommunityReport>();
     public DbSet<EditorialArticle> EditorialArticles => Set<EditorialArticle>();
     public DbSet<EditorialArticleTranslation> EditorialArticleTranslations => Set<EditorialArticleTranslation>();
+    public DbSet<EditorialTranslationGlossaryTerm> EditorialTranslationGlossaryTerms => Set<EditorialTranslationGlossaryTerm>();
     public DbSet<RoleChangeAudit> RoleChangeAudits => Set<RoleChangeAudit>();
     public DbSet<EditorialArticleTransition> EditorialArticleTransitions => Set<EditorialArticleTransition>();
     public DbSet<EditorialArticleRevision> EditorialArticleRevisions => Set<EditorialArticleRevision>();
@@ -57,6 +58,8 @@ public class TestApplicationDbContext : DbContext, IApplicationDbContext
         // ArticleConfiguration/etc., which remain the source of truth for
         // the actual schema (see StoryConfiguration.cs and siblings).
         modelBuilder.Entity<Article>().HasIndex(a => new { a.SourceId, a.ExternalSourceItemId }).IsUnique();
+        // Mirror the production primary key for this string-keyed singleton.
+        modelBuilder.Entity<AlertSubscriptionSettings>().HasKey(settings => settings.Key);
     }
 
     public static TestApplicationDbContext CreateNew()

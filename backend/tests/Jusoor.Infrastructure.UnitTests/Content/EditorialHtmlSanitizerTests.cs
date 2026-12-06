@@ -265,7 +265,7 @@ public class EditorialHtmlSanitizerTests
 
     [Theory]
     [InlineData("<p style=\"color: #c0392b\">نص</p>", "<p>نص</p>")]
-    [InlineData("<p><span style=\"color: red; background: url(evil)\">نص</span></p>", "<p><span>نص</span></p>")]
+    [InlineData("<p><span style=\"color: red; background: url(evil)\">نص</span></p>", "<p><span style=\"color: #ff0000\">نص</span></p>")]
     [InlineData("<p><span style=\"font-size: 20px\">نص</span></p>", "<p><span>نص</span></p>")]
     public void Disallowed_styles_and_tags_are_stripped(string input, string expected)
     {

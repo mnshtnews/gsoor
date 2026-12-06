@@ -89,6 +89,10 @@ builder.Services.AddRateLimiter(options =>
         context.Request.Headers["X-Forwarded-For"].FirstOrDefault()?.Split(',').Last().Trim()
             is { Length: > 0 } forwardedIp ? forwardedIp : context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(15), QueueLimit = 0, AutoReplenishment = true }));
+    options.AddPolicy("editorial-translation-preview", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
 });
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

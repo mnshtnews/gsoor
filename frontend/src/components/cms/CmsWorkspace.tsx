@@ -33,6 +33,7 @@ const GROUPS: NavGroup[] = [
     { label: "المستخدمون", href: "/cms/users", roles: ["SystemAdmin", "EditorInChief"], permissions: ["Users.View", "Users.Create", "Users.ManageRoles"] },
     { label: "أدوار فريق العمل", href: "/cms/roles", roles: ["SystemAdmin", "EditorInChief"], permissions: ["Users.View", "Users.Create", "Users.ManageRoles"] },
     { label: "صلاحيات المسؤولين", href: "/cms/permissions", roles: ["SystemAdmin"] },
+    { label: "معجم الترجمة التحريرية", href: "/cms/editorial-glossary", roles: ["ManagingEditor", "EditorInChief"] },
     { label: "دليل الدول والمدن", href: "/cms/geography", roles: ["EditorInChief"] },
       { label: "بيانات خريطة المهجر", href: "/cms/diaspora-map", roles: ["EditorInChief"] },
   ] },

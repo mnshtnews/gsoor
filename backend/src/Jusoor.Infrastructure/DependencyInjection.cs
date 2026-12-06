@@ -179,6 +179,8 @@ public static class DependencyInjection
                 policy.RequireRole(NewsroomRole.SeoEditor, NewsroomRole.SeniorEditor, NewsroomRole.ManagingEditor, NewsroomRole.EditorInChief));
             options.AddPolicy(AuthorizationPolicies.CanManageEditorialTaxonomy, policy =>
                 policy.RequireRole(NewsroomRole.EditorInChief));
+            options.AddPolicy(AuthorizationPolicies.CanManageEditorialGlossary, policy =>
+                policy.RequireRole(NewsroomRole.ManagingEditor, NewsroomRole.EditorInChief));
             options.AddPolicy(AuthorizationPolicies.CanManageSiteStructure, policy =>
                 policy.RequireRole(NewsroomRole.EditorInChief, NewsroomRole.ManagingEditor, NewsroomRole.SystemAdmin));
             options.AddPolicy(AuthorizationPolicies.CanCreateEditorialArticle, policy =>
@@ -245,7 +247,27 @@ public static class DependencyInjection
         // Stateless (builds a fresh Ganss.Xss sanitizer per call), so a singleton.
         services.AddSingleton<IEditorialHtmlSanitizer, Content.EditorialHtmlSanitizer>();
         services.AddScoped<IEditorialMediaReferenceValidator, Content.EditorialMediaReferenceValidator>();
-        services.AddHttpClient<Jusoor.Application.Common.Interfaces.IEditorialTextTranslator, Translation.AzureEditorialTextTranslator>(client => client.Timeout = TimeSpan.FromSeconds(60));
+        services.AddScoped<IEditorialTranslationGlossaryProvider, Translation.EditorialTranslationGlossaryProvider>();
+        services.AddHttpClient<Translation.AzureEditorialTextTranslator>(client => client.Timeout = TimeSpan.FromSeconds(60));
+        services.AddHttpClient<Translation.OpenAiResponsesEditorialTextTranslator>(client =>
+        {
+            var timeoutSeconds = configuration.GetValue("OpenAI:TimeoutSeconds", 60);
+            client.Timeout = TimeSpan.FromSeconds(Math.Clamp(timeoutSeconds, 5, 180));
+        });
+        var editorialTranslationProvider = configuration["EditorialTranslation:Provider"] ?? "AzureTranslator";
+        if (editorialTranslationProvider is not ("AzureTranslator" or "OpenAIResponses" or "DevelopmentMock"))
+            throw new InvalidOperationException("EditorialTranslation:Provider must be AzureTranslator, OpenAIResponses, or DevelopmentMock.");
+        if (editorialTranslationProvider == "DevelopmentMock" && !configuration.GetValue<bool>("DevelopmentMockTranslation:Enabled"))
+            throw new InvalidOperationException("DevelopmentMock translation requires DevelopmentMockTranslation:Enabled=true.");
+        services.AddScoped<IEditorialTextTranslator>(serviceProvider => editorialTranslationProvider switch
+        {
+            "AzureTranslator" => serviceProvider.GetRequiredService<Translation.AzureEditorialTextTranslator>(),
+            "OpenAIResponses" => serviceProvider.GetRequiredService<Translation.OpenAiResponsesEditorialTextTranslator>(),
+            "DevelopmentMock" when serviceProvider.GetRequiredService<Microsoft.Extensions.Hosting.IHostEnvironment>().EnvironmentName.Equals("Development", StringComparison.OrdinalIgnoreCase)
+                => new Translation.DevelopmentMockEditorialTextTranslator(),
+            "DevelopmentMock" => throw new InvalidOperationException("DevelopmentMock translation is available only in the Development environment."),
+            _ => throw new InvalidOperationException("The configured editorial translation provider is not supported.")
+        });
 
         // Slice 22: Supabase credentials are read only from server process
         // configuration. Missing values leave the rest of the API available;

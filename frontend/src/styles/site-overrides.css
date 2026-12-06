@@ -1070,7 +1070,7 @@ button.hero-main-button:focus-visible { outline: 2px solid var(--amber); outline
 .cms-image-crop-frame:active { cursor: grabbing; }
 .cms-image-crop-frame img { max-width: none; }
 .cms-image-crop-guides { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg,transparent 33.15%,#ffffffaa 33.33%,transparent 33.55%,transparent 66.45%,#ffffffaa 66.66%,transparent 66.85%),linear-gradient(0deg,transparent 33.15%,#ffffffaa 33.33%,transparent 33.55%,transparent 66.45%,#ffffffaa 66.66%,transparent 66.85%); box-shadow: inset 0 0 0 1px #ffffffba; }
-.cms-image-crop-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-block: .8rem; }
+.cms-image-crop-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin-block: .8rem; }
 .cms-image-crop-controls label { display: grid; gap: .3rem; color: #46566b; font-weight: 700; }
 .cms-image-crop-controls select { min-height: 38px; padding: .4rem; border: 1px solid #d7dee8; border-radius: 7px; background: #fff; }
 .cms-image-crop-zoom input { min-width: 220px; accent-color: #1c56bd; }
@@ -1411,12 +1411,6 @@ body.crisis-mode-active #crisisSpotlightSection .crisis-spotlight { display: blo
 
 /* Header refinements for desktop crisis mode and narrow touch screens. */
 .header-branding .logo { position:relative; overflow:visible; }
-.header-branding .header-demo-badge { display:inline-flex; position:absolute; left:-38px; top:10px; z-index:2; align-items:center; justify-content:center; gap:5px; margin:0; padding:5px 8px; border:1px solid #f1c9c8; border-radius:999px; color:#9b3437; background:#fff8f7; font-size:10px; font-weight:800; line-height:1.2; white-space:nowrap; animation:demo-badge-emerge .9s cubic-bezier(.2,.75,.25,1) both; transform-origin:right center; }
-.header-branding .header-demo-badge i { animation:demo-badge-pulse 2.2s ease-in-out .9s infinite; }
-@keyframes demo-badge-emerge { from { opacity:0; clip-path:inset(0 0 0 52%); transform:translateX(14px) scale(.96); } to { opacity:1; clip-path:inset(0); transform:translateX(0) scale(1); } }
-@keyframes demo-badge-pulse { 0%,100% { opacity:1; box-shadow:0 0 0 0 #d14a4040; } 50% { opacity:.78; box-shadow:0 0 0 4px #d14a4020; } }
-@media (prefers-reduced-motion: reduce) { .header-branding .header-demo-badge, .header-branding .header-demo-badge i { animation:none; } }
-.header-branding .header-demo-badge i { width:6px; height:6px; border-radius:50%; background:#d14a40; }
 .header-branding .logo-img { mix-blend-mode:multiply; }
 body.crisis-mode-active .topbar-mobile-account .btn-ghostt {
   color:#7a1220; background:#fff; border-color:#fff; text-shadow:none;
@@ -1427,8 +1421,6 @@ body.crisis-mode-active .topbar-mobile-account .btn-accent {
 body.crisis-mode-active .header-branding .logo { background:transparent; }
 body.crisis-mode-active .header-branding .logo-img { mix-blend-mode:multiply; }
 body.crisis-mode-active .header-branding .logo-slogan { display:block; color:#fff; font-size:clamp(9px,2.5vw,11px); line-height:1.25; white-space:nowrap; }
-body.crisis-mode-active .header-branding .header-demo-badge { color:#fff; border-color:#ffffff80; background:#7a1220; }
-body.crisis-mode-active .header-branding .header-demo-badge i { background:#fff; }
 @media (max-width: 1024px) and (hover: none) and (pointer: coarse), (max-width: 600px) {
   .topbar .wrap { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
   .header-inner { padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); gap:8px; }
@@ -1437,7 +1429,6 @@ body.crisis-mode-active .header-branding .header-demo-badge i { background:#fff;
   .header-branding .logo { position:relative; width:clamp(96px,30vw,124px); overflow:visible; }
   .header-branding .logo-slogan { display:block; max-width:100%; padding-top:3px; font-size:clamp(8px,2.3vw,9.5px); line-height:1.2; text-align:center; white-space:nowrap; }
   .header-branding .logo-slogan::before { display:none; }
-  .header-branding .header-demo-badge { left:-38px; top:0; width:max-content; padding:5px 7px; border-color:#dbe5f3; color:#405476; background:#ffffffdf; font-size:clamp(8px,2.2vw,10px); }
   .header-branding .header-leadership { flex:1 1 140px; width:auto; min-width:120px; max-width:158px; gap:8px; padding-inline:0; }
   .header-branding .leadership-credit-group { gap:2px; }
   .header-branding .leadership-credit-role,
@@ -1449,8 +1440,6 @@ body.crisis-mode-active .header-branding .header-demo-badge i { background:#fff;
   body.crisis-mode-active .header-branding .logo { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
   body.crisis-mode-active .header-branding .logo-img { mix-blend-mode:multiply; }
   body.crisis-mode-active .header-branding .logo-slogan { display:block; color:#fff; }
-  body.crisis-mode-active .header-branding .header-demo-badge { color:#fff; border-color:#ffffff80; background:#7a122080; }
-  body.crisis-mode-active .header-branding .header-demo-badge i { background:#fff; }
   body.crisis-mode-active .header-inner .icon-btn { color:#173c78; }
   body.crisis-mode-active .bluebar { display:none; }
   .crisis-bar__inner { display:flex; flex-wrap:nowrap; justify-content:space-between; gap:7px; padding:9px max(12px, env(safe-area-inset-left)) 9px max(12px, env(safe-area-inset-right)); }
@@ -1566,11 +1555,6 @@ body.crisis-mode-active .header-branding .header-demo-badge i { background:#fff;
   color: var(--text-mute);
 }
 
-/* LTR locales (EN/FR): the "Live test" badge sits on the right of the logo instead of the left */
-html[dir="ltr"] .header-branding .header-demo-badge { left:auto; right:-38px; transform-origin:left center; animation-name:demo-badge-emerge-ltr; }
-@keyframes demo-badge-emerge-ltr { from { opacity:0; clip-path:inset(0 52% 0 0); transform:translateX(-14px) scale(.96); } to { opacity:1; clip-path:inset(0); transform:translateX(0) scale(1); } }
-@media (max-width: 760px) { html[dir="ltr"] .header-branding .header-demo-badge { left:auto; right:-38px; } }
-@media (prefers-reduced-motion: reduce) { html[dir="ltr"] .header-branding .header-demo-badge { animation:none; } }
 .leadership-credit-role .leadership-credit-line { display:block; }
 
 /* ==========================================================================

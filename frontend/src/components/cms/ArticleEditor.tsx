@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArticleHistory } from "@/components/cms/ArticleHistory";
 import { ArticleTranslationsPanel } from "@/components/cms/ArticleTranslationsPanel";
+import { LiveTranslationPreview } from "@/components/cms/LiveTranslationPreview";
 import { useImageCropper } from "@/components/cms/ImageCropper";
 import { BODY_HTML_MAX, RichTextEditor } from "@/components/cms/RichTextEditor";
 import { cms, workflowHints, STATUS_META, CmsError, PRESENTATION_DESKS, type CmsArticle, type WorkflowAction } from "@/lib/cms-client";
@@ -414,7 +415,7 @@ export function ArticleEditor({ articleId }: { articleId: string | null }) {
   const isPublished = article?.status === "Published";
   const canEditContent = !article || (article.status !== "Archived" && article.status !== "Retracted" && article.status !== "Scheduled");
   const missing = !title.trim() || !body.trim() || body.length > BODY_HTML_MAX;
-  const canSave = canEditContent && !missing;
+  const canSave = canEditContent && !missing && (!isPublished || editReason.trim().length >= 5);
   const hints: WorkflowAction[] = roles?.length ? workflowHints(roles, article?.status ?? "Draft") : [];
   const meta = article ? STATUS_META[article.status] : null;
 
@@ -453,6 +454,7 @@ export function ArticleEditor({ articleId }: { articleId: string | null }) {
       <div className="cms-field">
         <label htmlFor="title">العنوان</label>
         <input id="title" value={title} maxLength={TITLE_MAX} disabled={!canEditContent || busy} onChange={(e) => setTitle(e.target.value)} />
+        {canEditContent && <LiveTranslationPreview contentType="Headline" text={title} headlineAr={title} summaryAr={summary} />}
         <span className="cms-hint">
           {title.length} / {TITLE_MAX}
         </span>
@@ -477,6 +479,7 @@ export function ArticleEditor({ articleId }: { articleId: string | null }) {
       <div className="cms-field">
         <label htmlFor="summary">ملخص قصير (اختياري)</label>
         <textarea id="summary" rows={3} value={summary} maxLength={SUMMARY_MAX} disabled={!canEditContent || busy} onChange={(e) => setSummary(e.target.value)} />
+        {canEditContent && <LiveTranslationPreview contentType="Summary" text={summary} headlineAr={title} summaryAr={summary} />}
         <span className="cms-hint">
           {summary.length} / {SUMMARY_MAX}
         </span>
@@ -549,6 +552,7 @@ export function ArticleEditor({ articleId }: { articleId: string | null }) {
           نص الخبر
         </label>
         <RichTextEditor id="body" value={body} onChange={updateBody} disabled={busy || !canEditContent} />
+        {canEditContent && <LiveTranslationPreview contentType="Body" text={body} headlineAr={title} summaryAr={summary} />}
         <span className="cms-hint">يُنظَّف التنسيق على الخادم عند الحفظ: لا يُحفظ إلا العناوين والقوائم والاقتباس والروابط والتنسيق الأساسي.</span>
       </div>
 
@@ -575,10 +579,10 @@ export function ArticleEditor({ articleId }: { articleId: string | null }) {
 
       {isPublished && (
         <div className="cms-field">
-        <label htmlFor="edit-reason">سبب التعديل (اختياري)</label>
-          <input id="edit-reason" value={editReason} maxLength={1000} onChange={(e) => setEditReason(e.target.value)} />
+        <label htmlFor="edit-reason">سبب التعديل (مطلوب، 5 أحرف على الأقل)</label>
+          <input id="edit-reason" value={editReason} minLength={5} maxLength={1000} required onChange={(e) => setEditReason(e.target.value)} />
           <span className="cms-hint">
-            تُحفَظ النسخة السابقة مع اسم المحرر ووقت التعديل في السجل الداخلي. يظل تاريخ النشر الأصلي كما هو.
+            اكتب سببًا مختصرًا من 5 أحرف على الأقل. تُحفَظ النسخة السابقة مع اسم المحرر ووقت التعديل في السجل الداخلي. يظل تاريخ النشر الأصلي كما هو.
           </span>
         </div>
       )}

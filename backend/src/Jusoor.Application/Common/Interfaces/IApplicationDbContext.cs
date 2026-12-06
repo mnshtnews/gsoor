@@ -31,6 +31,7 @@ public interface IApplicationDbContext
     DbSet<AtmaenCommunityReport> AtmaenCommunityReports { get; }
     DbSet<EditorialArticle> EditorialArticles { get; }
     DbSet<EditorialArticleTranslation> EditorialArticleTranslations { get; }
+    DbSet<EditorialTranslationGlossaryTerm> EditorialTranslationGlossaryTerms { get; }
     DbSet<EditorialCategory> EditorialCategories { get; }
     DbSet<RoleChangeAudit> RoleChangeAudits { get; }
     DbSet<EditorialArticleTransition> EditorialArticleTransitions { get; }

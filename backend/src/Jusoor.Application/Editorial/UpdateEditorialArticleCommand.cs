@@ -161,6 +161,12 @@ public class UpdateEditorialArticleCommandHandler : IRequestHandler<UpdateEditor
             || featuredVideoChanged
             || coverChanged;
 
+        if (article.Status == EditorialArticleStatus.Published && contentChanged
+            && (request.EditReason?.Trim().Length ?? 0) < 5)
+        {
+            return new EditorialArticleResult(EditorialOutcome.InvalidEditReason, null);
+        }
+
         // Decision D4: every edit made while the article is live first captures
         // the version readers are about to lose. The snapshot is built BEFORE the
         // mutation (it copies the current values) but only added to the context

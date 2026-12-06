@@ -229,7 +229,7 @@ public class EditorialHandlerTests
     }
 
     [Fact]
-    public async Task Publish_by_a_senior_editor_should_work_on_any_article_in_review_but_not_on_a_draft()
+    public async Task Publish_by_a_senior_editor_should_work_on_any_article_in_review_or_draft()
     {
         await using var ctx = TestApplicationDbContext.CreateNew();
         var othersInReview = await SeedAsync(ctx, "reporter-9", inReview: true);
@@ -240,9 +240,9 @@ public class EditorialHandlerTests
         var draft = await handler.Handle(new PublishEditorialArticleCommand(othersDraft.Id, "senior-1", Senior), default);
 
         reviewed.Outcome.Should().Be(EditorialOutcome.Success);
-        draft.Outcome.Should().Be(EditorialOutcome.Conflict);
+        draft.Outcome.Should().Be(EditorialOutcome.Success);
         (await ctx.EditorialArticles.AsNoTracking().SingleAsync(a => a.Id == othersDraft.Id))
-            .Status.Should().Be(EditorialArticleStatus.Draft);
+            .Status.Should().Be(EditorialArticleStatus.Published);
     }
 
     [Theory]
